@@ -1,0 +1,20 @@
+{
+  "name": "swarmforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SwarmForge - a multi-agent swarm system for verified execution plans.",
+  "packageManager": "pnpm@9.12.3",
+  "scripts": {
+    "dev": "concurrently \"corepack pnpm dev:api\" \"corepack pnpm dev:web\"",
+    "dev:web": "corepack pnpm --filter @swarmforge/web dev",
+    "dev:api": "cd apps/api && .venv\\Scripts\\python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "corepack pnpm --filter @swarmforge/shared build && corepack pnpm --filter @swarmforge/web build",
+    "lint": "corepack pnpm --filter @swarmforge/web lint",
+    "typecheck": "corepack pnpm --filter @swarmforge/shared typecheck && corepack pnpm --filter @swarmforge/web typecheck",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.4.2"
+  }
+}
